@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>LITTLE BONER, OHIO // официальный сайт</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Little Boner, Ohio. Официальный сайт">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@500;700&family=PT+Mono&family=Play:wght@400;700&family=Russo+One&display=swap" rel="stylesheet">
+<script>
+/* заглушка для гифок: если файла нет, показываем пунктирный блок с именем */
+function gifMiss(img){
+  var d=document.createElement('div');
+  d.className='gifmiss';
+  d.textContent=img.getAttribute('src');
+  img.replaceWith(d);
+}
+</script>
+<style>
+/* ============================================================
+   СКИНЫ  (переключаются селектом SKINS внизу; добавить свой = скопировать блок)
+   ============================================================ */
+body,body[data-skin="forest"]{
+  --page:#0a110d;
+  --p1:#3b5646; --p2:#1f3027; --edge:#070d09; --rim:#4b6e59;
+  --tb1:#547a65; --tb2:#2a4437; --tb3:#1d3026; --tbtxt:#eaf6ee; --plt:#a9cdb9;
+  --s1:#0f3330; --s2:#06181a; --sedge-a:#031010; --sedge-b:#3f7164;
+  --ink:#c6eadb; --ink2:#7bb8a4; --head:#6fe3c2; --dim:#5f8a79;
+  --acc:#ff8a3d; --b1:#ff7a2c; --b2:#b53c0f;
+}
+body[data-skin="garnet"]{
+  --page:#1a0508;
+  --p1:#8a2a35; --p2:#4d121b; --edge:#1c0509; --rim:#9c4651;
+  --tb1:#b24a56; --tb2:#6a1b26; --tb3:#4a121b; --tbtxt:#fdeeee; --plt:#e6b4b9;
+  --s1:#0f5a60; --s2:#08303a; --sedge-a:#031417; --sedge-b:#2f8f93;
+  --ink:#cdf7f5; --ink2:#7ccbcb; --head:#5ff0e6; --dim:#4f9a9c;
+  --acc:#ff5148; --b1:#e0352b; --b2:#7d0f0f;
+}
+body[data-skin="steel"]{
+  --page:#2b2d30;
+  --p1:#a4a7aa; --p2:#74777a; --edge:#2a2c2e; --rim:#c4c7ca;
+  --tb1:#c3c5c8; --tb2:#85888b; --tb3:#6d7073; --tbtxt:#14161a; --plt:#202326;
+  --s1:#1b4a9a; --s2:#0b2150; --sedge-a:#07142f; --sedge-b:#5a8ad8;
+  --ink:#e8f0ff; --ink2:#a5bfe8; --head:#9fd0ff; --dim:#7a96c8;
+  --acc:#ffd24a; --b1:#2e86f0; --b2:#123a82;
+}
+
+:root{
+  --hatch:repeating-linear-gradient(135deg,rgba(0,0,0,.20) 0 1px,transparent 1px 3px);
+  --sline:color-mix(in srgb,var(--ink) 24%,transparent);
+  --ui:"Russo One","Arial Black",Impact,sans-serif;
+  --txt:"Play",Tahoma,Verdana,sans-serif;
+  --type:"PT Mono","Courier New",monospace;
+  --disp:"Bebas Neue",Oswald,Impact,sans-serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --red:#d23b2b;
+  --paper:#d6cdb4; --ink-paper:#1b1a14;
+  --trees:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path fill='%23040605' d='M0 100V75L12 45L24 75L30 60L42 20L54 62L60 50L72 80L84 35L96 78L110 50L122 15L134 70L146 55L158 85L170 40L182 80L196 30L208 72L220 55L232 82L246 38L258 76L270 60L284 18L296 70L308 52L320 84L334 42L346 78L360 58L372 28L386 74L400 60V100Z'/></svg>");
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box}
+html{background:var(--page)}
+body{margin:0;font:12px/1.5 var(--txt);color:var(--ink);background:var(--hatch),var(--noise),var(--page);background-blend-mode:normal,soft-light,normal;min-height:100vh}
+::selection{background:var(--acc);color:#000}
+a{color:var(--head)} a:hover{color:var(--acc)}
+p{margin:7px 0}
+b{color:#fff}
+sup{font-size:.6em;vertical-align:.5em}
+.dim{color:var(--dim)}
+
+/* ============================================================
+   ОСНОВА: ПЛАСТИНА, ЗАГОЛОВОК, ЭКРАН, КНОПКА
+   ============================================================ */
+.plate{
+  position:relative;border-radius:7px;padding-bottom:9px;
+  background:
+    radial-gradient(circle,#c9e0d2 0 1px,#0a110c 1.6px,transparent 3.2px) left 5px bottom 4px/8px 8px no-repeat,
+    radial-gradient(circle,#c9e0d2 0 1px,#0a110c 1.6px,transparent 3.2px) right 5px bottom 4px/8px 8px no-repeat,
+    var(--hatch),linear-gradient(var(--p1),var(--p2));
+  border:1px solid var(--edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(0,0,0,.32),0 0 0 1px var(--rim),0 8px 16px rgba(0,0,0,.6);
+}
+.tb{
+  position:relative;display:flex;align-items:center;gap:8px;height:27px;padding:0 8px;margin:0 0 8px;border-radius:6px 6px 0 0;
+  background:linear-gradient(var(--tb1),var(--tb2) 55%,var(--tb3));
+  border-bottom:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.35);
+  color:var(--tbtxt)
+}
+.tb .chev{font:700 10px/1 var(--txt);letter-spacing:-1px;color:var(--acc);background:rgba(0,0,0,.5);border:1px solid rgba(0,0,0,.65);border-radius:3px;padding:2px 4px 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.tb .t{display:flex;flex-direction:column;line-height:1}
+.tb .t b{font:12px/1 var(--ui);letter-spacing:.07em;color:var(--tbtxt);text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.tb .t small{font:700 6.5px/1 var(--txt);letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-top:3px}
+.tb .dots{margin-left:auto;display:flex;gap:3px}
+.tb .dots i{width:9px;height:5px;border:1px solid rgba(0,0,0,.55);background:rgba(0,0,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.tb .prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--acc)}
+.tb .prog.run{animation:pr .26s linear}
+@keyframes pr{0%{width:0;opacity:1}85%{width:100%;opacity:1}100%{width:100%;opacity:0}}
+
+.screen{
+  position:relative;margin:0 8px;border-radius:9px;overflow:hidden;color:var(--ink);
+  border:3px solid;border-color:var(--sedge-a) var(--sedge-b) var(--sedge-b) var(--sedge-a);
+  background:var(--hatch),linear-gradient(var(--s1),var(--s2));
+  box-shadow:inset 0 0 24px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.1)
+}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:6px;background:linear-gradient(rgba(255,255,255,.07),transparent 32%)}
+.screen.pad{padding:10px 12px}
+
+.pill{
+  display:inline-block;padding:4px 16px 5px;border-radius:13px;border:1px solid #1a0802;cursor:pointer;color:#fff;
+  font:12px/1 var(--ui);font-size:9px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  background:linear-gradient(#ffb070,var(--b1) 46%,var(--b2) 54%,rgba(0,0,0,.35)),var(--b2);
+  text-shadow:0 -1px 0 rgba(0,0,0,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.14),0 2px 4px rgba(0,0,0,.65)
+}
+.pill:hover{filter:brightness(1.15);color:#fff}
+.pill:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(0,0,0,.75)}
+.pill.g{background:linear-gradient(var(--tb1),var(--tb2) 50%,var(--tb3));border-color:var(--edge);color:var(--tbtxt);text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.pill.sm{font-size:7.5px;padding:3px 10px 4px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+select{
+  appearance:none;-webkit-appearance:none;cursor:pointer;color:var(--tbtxt);
+  font:700 9px var(--txt);letter-spacing:.06em;text-transform:uppercase;padding:4px 22px 4px 8px;border-radius:3px;border:1px solid var(--edge);
+  background:
+   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0H10L5 6Z' fill='%23d6f0e2'/></svg>") right 7px center/9px 5px no-repeat,
+   linear-gradient(var(--tb1),var(--tb3));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 0 rgba(0,0,0,.4)
+}
+select option{background:#1d2e24;color:#fff}
+.lbl{font:700 8px var(--txt);letter-spacing:.2em;text-transform:uppercase;color:var(--plt);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+
+/* полосы прокрутки */
+.sb{scrollbar-color:var(--b1) rgba(0,0,0,.45);scrollbar-width:thin}
+.sb::-webkit-scrollbar{width:12px}
+.sb::-webkit-scrollbar-track{background:rgba(0,0,0,.45);border-left:1px solid var(--sline)}
+.sb::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--tb1),var(--tb3));border:1px solid var(--edge);border-radius:3px}
+
+/* ============================================================
+   ЗАСТАВКА
+   ============================================================ */
+#boot{position:fixed;inset:0;background:#030504;z-index:100;display:flex;align-items:center;justify-content:center;transition:opacity .45s}
+#boot.out{opacity:0;pointer-events:none}
+#boot .in{width:min(440px,88vw);font:12px/1.9 var(--type);color:#7fd9b5;letter-spacing:.08em}
+#boot .l{opacity:0;animation:show .01s forwards}
+#boot .l b{color:#ff8a3d}
+@keyframes show{to{opacity:1}}
+#boot .head{font:22px var(--ui);letter-spacing:.2em;color:#fff;margin-bottom:8px}
+#boot .bar{height:8px;border:1px solid #3f7164;margin-top:12px;padding:1px;border-radius:2px}
+#boot .bar i{display:block;height:100%;width:0;background:#ff8a3d;animation:fill 1.7s steps(20) .3s forwards}
+@keyframes fill{to{width:100%}}
+
+/* ============================================================
+   КАРКАС
+   ============================================================ */
+#app{max-width:1180px;margin:0 auto;padding:14px}
+.top{display:grid;grid-template-columns:262px 1fr 300px;gap:10px;margin-bottom:10px}
+.body{display:grid;grid-template-columns:1fr 300px;gap:10px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:10px}
+.bottom{display:grid;grid-template-columns:1fr 300px;gap:10px;margin-top:10px}
+
+/* GLOBAL AMBIENCE (плеер без звука) */
+.amb .screen{padding:6px 8px}
+.trk{font:10px/1.55 var(--txt);color:var(--ink2)}
+.trk div{padding:0 5px;cursor:pointer}
+.trk div.on{background:var(--head);color:#021a14;font-weight:700}
+.vis{display:flex;gap:2px;align-items:flex-end;height:14px;margin:5px 0 0;padding:0 2px;border-top:1px solid var(--sline);padding-top:3px}
+.vis i{flex:1;background:var(--head);height:2px;opacity:.7;animation:vz 1.4s steps(3) infinite}
+.vis i:nth-child(3n){animation-delay:.2s}.vis i:nth-child(3n+1){animation-delay:.55s}.vis i:nth-child(5n){animation-delay:.9s}
+@keyframes vz{0%{height:2px}50%{height:5px}100%{height:3px}}
+.tr{display:flex;gap:4px;margin:8px 8px 0;align-items:center}
+.tr .k{width:26px;height:16px;border-radius:3px;border:1px solid var(--edge);cursor:pointer;color:var(--tbtxt);font:9px/14px var(--txt);text-align:center;
+  background:linear-gradient(var(--tb1),var(--tb3));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 1px 2px rgba(0,0,0,.6)}
+.tr .k:active{box-shadow:inset 0 2px 3px rgba(0,0,0,.7)}
+.audio{margin:6px 8px 0;font:700 8px var(--txt);letter-spacing:.2em;color:var(--plt)}
+.audio b{color:var(--acc)}
+
+/* GLOBAL NAVIGATOR */
+.navstrip{margin:0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border-radius:5px;overflow:hidden;
+  border:1px solid var(--edge);background:var(--edge);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.navstrip button{
+  position:relative;border:0;margin:0;cursor:pointer;color:var(--tbtxt);text-align:left;padding:9px 8px 8px;
+  font:11px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 0 rgba(0,0,0,.45);
+  background:var(--hatch),linear-gradient(var(--tb1),var(--tb2) 52%,var(--tb3));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.35)
+}
+.navstrip button i{display:block;font:700 7px var(--txt);font-style:normal;letter-spacing:.2em;color:var(--acc);margin-bottom:4px;text-shadow:none}
+.navstrip button:hover{filter:brightness(1.25)}
+.navstrip button.on{background:var(--hatch),linear-gradient(#0a1410,#14241b);box-shadow:inset 0 3px 6px rgba(0,0,0,.8);color:var(--head);text-shadow:none}
+.navstrip button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acc)}
+.navhint{margin:7px 10px 0;font:700 7px var(--txt);letter-spacing:.2em;color:var(--plt);opacity:.8;text-transform:uppercase}
+
+/* БРЕНД */
+.brand{display:flex;gap:12px;align-items:center;padding:12px 12px 14px}
+.emb{flex:none;width:68px;height:68px;border-radius:50%;position:relative;border:2px solid var(--edge);
+  background:radial-gradient(circle at 35% 28%,#a8c8b6,var(--tb2) 55%,#0b140f);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.4),inset 0 -3px 4px rgba(0,0,0,.5),0 3px 7px rgba(0,0,0,.7),0 0 0 3px var(--tb3),0 0 0 4px var(--edge)}
+.emb::before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 50% 30%,var(--s1),#030906);box-shadow:inset 0 4px 6px #000,0 1px 0 rgba(255,255,255,.28)}
+.emb svg{position:absolute;inset:16px;width:36px;height:36px}
+.brand .bt{font:11px/1.2 var(--ui);letter-spacing:.1em;color:var(--tbtxt);text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.brand .bt small{display:block;font:700 7px/1.4 var(--txt);letter-spacing:.22em;margin-top:4px;opacity:.75}
+
+main.plate{min-height:560px;display:flex;flex-direction:column}
+main.plate>.screen{flex:1}
+.panel{display:none;padding:16px 18px 20px}
+.panel.active{display:block}
+
+/* заголовки внутри экрана */
+h2{margin:0 0 12px;font:13px/1 var(--ui);letter-spacing:.12em;color:var(--head);text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid var(--sline);position:relative}
+h2 i{font-style:normal;color:var(--acc);margin-right:8px}
+h2::after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:1px;background:var(--sline);opacity:.5}
+h3{margin:16px 0 4px;font:11px var(--ui);letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+
+.warn{margin-top:16px;padding:8px 10px;text-align:center;font-size:11px;border:1px solid var(--sline);border-radius:4px;
+  background:repeating-linear-gradient(-45deg,rgba(255,138,61,.16) 0 10px,transparent 10px 20px)}
+.warn b{color:var(--acc);letter-spacing:.16em}
+.blink{animation:bl 1.1s steps(2,start) infinite}
+@keyframes bl{to{visibility:hidden}}
+
+table.spec{border-collapse:collapse;width:100%;margin:12px 0;font-size:11px}
+table.spec td{border-top:1px solid var(--sline);padding:5px 6px}
+table.spec td:first-child{color:var(--dim);letter-spacing:.14em;text-transform:uppercase;width:130px;font-weight:700}
+
+/* ============================================================
+   ЗАГЛУШКИ ФОТО И ГИФКИ
+   ============================================================ */
+.ph{position:relative;overflow:hidden;border:1px solid var(--sline);
+  background:var(--trees) bottom/100% 38% no-repeat,radial-gradient(ellipse at 50% 28%,#2a3a31 0,#111a15 72%),#0a0f0c}
+.ph::before{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;z-index:1;
+  font:700 9px/1.5 var(--txt);letter-spacing:.14em;color:#6f8a7c;text-transform:uppercase}
+.ph.has::before{display:none}
+.ph.warm{background:var(--trees) bottom/100% 26% no-repeat,radial-gradient(ellipse at 62% 40%,#d38461 0,#93503a 45%,#2c1610 100%)}
+.ph.warm2{background:var(--trees) bottom/100% 22% no-repeat,radial-gradient(ellipse at 50% 30%,#7a5240 0,#3a231a 55%,#140b08 100%)}
+.ph.warm::before,.ph.warm2::before{color:rgba(255,235,220,.55)}
+
+.gifs{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+figure.gif{margin:0;width:230px;max-width:100%;border-radius:5px;overflow:hidden;background:#000;
+  border:2px solid;border-color:var(--sedge-a) var(--sedge-b) var(--sedge-b) var(--sedge-a);box-shadow:0 2px 5px rgba(0,0,0,.6)}
+figure.gif img{display:block;width:100%;height:auto}
+figure.gif figcaption{font:700 8px var(--txt);letter-spacing:.16em;color:var(--tbtxt);text-transform:uppercase;padding:4px 7px;
+  background:linear-gradient(var(--tb1),var(--tb3))}
+figure.gif.sm{width:100%;margin:0}
+figure.gif.sm .gifmiss{aspect-ratio:16/9}
+.gifmiss{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;
+  border:1px dashed var(--sline);color:var(--dim);font-size:10px;letter-spacing:.1em;word-break:break-all}
+
+/* ============================================================
+   ПОСТЕР (реклама на экране)
+   ============================================================ */
+.poster{position:relative;width:100%;aspect-ratio:6/7;overflow:hidden;border:1px solid rgba(255,255,255,.28);background:#000;isolation:isolate;box-shadow:0 0 0 3px rgba(0,0,0,.5)}
+.poster .top{position:absolute;left:0;right:0;top:0;height:54%;border:0}
+.poster .bot{position:absolute;left:0;right:0;bottom:0;height:46%;border:0}
+.poster .top::before{align-items:flex-start;padding-top:14px}
+.poster .bot::before{align-items:flex-start;justify-content:flex-end;padding:8px 12px}
+.poster .tag{position:absolute;left:5%;right:5%;top:40%;z-index:3}
+.poster .t1{font:clamp(18px,4.2vw,40px)/1.05 var(--disp);letter-spacing:.3em;color:#fff;text-shadow:0 0 16px rgba(0,0,0,.55)}
+.poster .t2{font:clamp(16px,3.7vw,36px)/1.1 var(--disp);letter-spacing:.24em;color:#fff;text-align:right;margin-top:8px;text-shadow:0 0 16px rgba(0,0,0,.55)}
+.poster .t2 b{color:#040404;text-shadow:0 0 8px rgba(255,255,255,.35)}
+.poster .ptitle{position:absolute;left:0;right:0;top:61%;z-index:3;text-align:center;padding:0 4%}
+.poster .logo{display:inline-block;font:700 clamp(28px,7.6vw,80px)/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(#eef4ff 0,#8ea5c4 46%,#e2ebf7 52%,#5d6f89 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+.poster .sub{font:500 clamp(9px,1.7vw,16px) var(--serif);letter-spacing:.36em;color:#f2ede2;text-transform:uppercase;margin-top:6px;text-shadow:0 2px 8px #000}
+.poster .soon{font:700 10px var(--txt);letter-spacing:.3em;color:var(--acc);margin-top:6px;text-shadow:0 2px 6px #000}
+.poster .strip{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;gap:12px;align-items:flex-end;padding:30px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.88) 42%)}
+.poster .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:1}
+.poster .shots .ph{aspect-ratio:16/10;border:1px solid rgba(255,255,255,.35)}
+.rating{border:2px solid #fff;color:#fff;background:#000;display:flex;font:9px/1.35 var(--txt);flex:none}
+.rating .rt{padding:4px 7px;border-right:2px solid #fff;text-align:center;font-weight:700;letter-spacing:.06em}
+.rating .rt b{display:block;font:28px/1 var(--disp);color:#fff}
+.rating .rd{padding:4px 8px;display:flex;align-items:center;text-transform:uppercase}
+.logos{display:flex;gap:8px;flex:none;align-items:center}
+.logos span{border:1px solid rgba(255,255,255,.5);color:#fff;padding:5px 6px;font:700 8px/1.15 var(--txt);letter-spacing:.1em;text-align:center;text-transform:uppercase}
+.fine{font-size:8.5px;line-height:1.45;color:var(--dim);margin:8px 0 0}
+
+/* ============================================================
+   СОДЕРЖИМОЕ РАЗДЕЛОВ
+   ============================================================ */
+.map{padding:12px 14px;border:1px solid var(--sline);border-radius:4px;
+  background:
+   repeating-radial-gradient(circle at 78% 30%,transparent 0 16px,rgba(120,220,190,.14) 16px 17px),
+   repeating-radial-gradient(circle at 18% 85%,transparent 0 24px,rgba(120,220,190,.10) 24px 25px),
+   repeating-linear-gradient(0deg,transparent 0 39px,rgba(120,220,190,.07) 39px 40px),
+   repeating-linear-gradient(90deg,transparent 0 39px,rgba(120,220,190,.07) 39px 40px)}
+.coord{font:700 8px var(--txt);color:var(--dim);letter-spacing:.2em}
+.log{font:13px/1.9 var(--type);color:var(--head);background:rgba(0,0,0,.4);border:1px solid var(--sline);border-radius:4px;padding:8px 10px}
+.redact{background:#000;color:#000;cursor:help;padding:0 3px}
+.redact:hover{background:transparent;color:var(--acc)}
+.hint{font:700 8px var(--txt);color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
+
+.paper{background:var(--paper);color:var(--ink-paper);padding:14px 18px;font:12px/1.55 var(--type);position:relative;
+  box-shadow:5px 5px 0 #000,0 0 0 3px #8a7f5a;transform:rotate(-.35deg)}
+.paper b{color:var(--ink-paper)}
+.paper::after{content:"ДЕЛО № 0001";position:absolute;right:12px;top:6px;font-size:9px;color:#8a1b12;letter-spacing:.12em}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);padding:0 10px;font:26px var(--disp);letter-spacing:.2em;transform:rotate(-7deg);opacity:.85;margin:4px 0 8px}
+.paper .redact:hover{color:#b00}
+.mug{width:128px;height:160px;float:right;margin:0 0 20px 14px;border:6px solid #fff;border-bottom-width:22px;transform:rotate(3deg);box-shadow:3px 3px 8px rgba(0,0,0,.5)}
+.mug.has{filter:blur(2.4px) grayscale(.5) contrast(1.4)}
+.mug::before{color:#555}
+.pols{display:flex;gap:16px;flex-wrap:wrap;margin:22px 4px 6px}
+.pol{background:#e9e4d2;padding:7px 7px 24px;width:140px;box-shadow:3px 4px 10px rgba(0,0,0,.6);position:relative}
+.pol:nth-child(1){transform:rotate(-4deg)}.pol:nth-child(2){transform:rotate(2.5deg)}.pol:nth-child(3){transform:rotate(-1.5deg)}
+.pol .ph{aspect-ratio:1;border:0}
+.pol span{position:absolute;left:0;right:0;bottom:5px;text-align:center;font:11px var(--type);color:#222}
+
+.cams{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.cam{aspect-ratio:4/3}
+.cam::after{content:attr(data-ts);position:absolute;left:6px;bottom:5px;z-index:2;font:9px var(--type);letter-spacing:.08em;color:#d7f5df;text-shadow:0 1px 2px #000}
+.cam .rec{position:absolute;right:6px;top:5px;z-index:2;font:700 9px var(--txt);color:#ff6a5a}
+.cam.has{filter:sepia(.45) hue-rotate(50deg) saturate(.85) contrast(1.25) brightness(.85)}
+.cam:hover{outline:1px solid var(--acc)}
+
+.gb{border:1px solid var(--sline);border-radius:4px;background:rgba(0,0,0,.4);padding:6px 10px;max-height:250px;overflow:auto;font-size:11px}
+.gb div{border-bottom:1px dotted var(--sline);padding:5px 0}
+.gb b{color:var(--acc)}
+input,textarea{width:100%;background:rgba(0,0,0,.45);color:var(--ink);border:1px solid var(--sline);border-radius:3px;font:11px var(--txt);padding:6px 8px;margin:4px 0;outline:0;box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
+input:focus,textarea:focus{border-color:var(--acc)}
+.ring{text-align:center;margin-top:20px;font-size:11px}
+ul.crew{padding-left:18px}
+
+/* ============================================================
+   ПРАВАЯ КОЛОНКА
+   ============================================================ */
+.feat{padding:10px 10px 8px}
+.feat .date{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--sline);padding-bottom:4px;margin-bottom:8px}
+.feat .date span{font:700 9px var(--txt);color:var(--dim);letter-spacing:.14em}
+.feat .date b{font:11px var(--ui);color:var(--head);letter-spacing:.08em}
+.fgrid{display:grid;grid-template-columns:82px 1fr;gap:8px}
+.fgrid .ph{aspect-ratio:3/4;border:3px solid;border-color:#000 #777 #777 #000;border-radius:3px}
+.fgrid .txt{font-size:10.5px;line-height:1.45;padding:6px 7px;border-radius:5px;border:1px solid var(--sline);background:var(--hatch),rgba(0,0,0,.3)}
+.feat .act{text-align:right;margin-top:8px}
+
+.press{height:176px;overflow:auto;padding:7px 10px;font-size:10.5px;line-height:1.45}
+.press div{padding:4px 0;border-bottom:1px dotted var(--sline)}
+.press div:last-child{border:0}
+.press em{font-style:normal;color:var(--acc);font-weight:700;margin-right:4px}
+.pact{text-align:right;margin:7px 8px 0}
+
+.mon{padding:8px 10px;font-size:10.5px}
+.mon .row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dotted var(--sline)}
+.mon .row:last-child{border:0}
+.mon .row span:first-child{font:700 8px var(--txt);letter-spacing:.16em;color:var(--dim);text-transform:uppercase;padding-top:2px}
+.mon .row span:last-child{text-align:right;color:var(--ink)}
+.counter{font:19px var(--type);letter-spacing:.18em;color:var(--acc)}
+.meter{height:9px;border:1px solid var(--sedge-b);border-radius:2px;padding:1px;background:rgba(0,0,0,.4);margin-top:3px;min-width:110px}
+.meter i{display:block;height:100%;width:12%;background:linear-gradient(90deg,var(--head),var(--acc),var(--red))}
+
+.sub .screen{padding:8px 10px;min-height:44px}
+.partners{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.partners span{font:12px var(--ui);letter-spacing:.1em;color:var(--ink)}
+.partners span em{font-style:normal;color:var(--acc)}
+.setrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:9px 10px 0}
+.setrow label{display:flex;gap:6px;align-items:center}
+.badges a{display:inline-block;font:700 8px/1.2 var(--txt);letter-spacing:.08em;border:1px solid var(--edge);color:var(--tbtxt);padding:4px 6px;text-decoration:none;text-transform:uppercase;border-radius:2px;
+  background:linear-gradient(var(--tb1),var(--tb3));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.legal{margin:8px 10px 0;font:700 8px/1.7 var(--txt);letter-spacing:.12em;color:var(--plt);text-transform:uppercase}
+.legal a{color:var(--plt);text-decoration:none}
+.legal a:hover{color:var(--acc)}
+.legal small{display:block;opacity:.6;font-size:7px;letter-spacing:.1em}
+
+/* глитч (редко, только на постере) */
+.glitching{animation:gl .38s steps(2,end)}
+@keyframes gl{
+  0%{transform:translate(0);text-shadow:3px 0 rgba(255,50,50,.8),-3px 0 rgba(0,255,255,.8)}
+  25%{transform:translate(-4px,1px);clip-path:inset(12% 0 52% 0)}
+  50%{transform:translate(4px,-1px);clip-path:inset(58% 0 10% 0)}
+  75%{transform:translate(-2px,0);clip-path:inset(0)}
+  100%{transform:none;text-shadow:none}
+}
+#secret{display:none;position:fixed;inset:0;background:#000;color:var(--red);z-index:200;text-align:center;padding:30vh 20px 0;cursor:pointer;font:bold 26px var(--type)}
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media(max-width:980px){
+  .top,.body,.bottom{grid-template-columns:1fr}
+  .brand{padding:10px 12px}
+}
+@media(max-width:640px){
+  .navstrip{grid-template-columns:repeat(2,1fr)}
+  .panel{padding:12px 10px 16px}
+  .poster{aspect-ratio:auto;min-height:640px}
+  .poster .shots .ph:nth-child(n+3){display:none}
+  .poster .shots{grid-template-columns:repeat(2,1fr)}
+  .poster .logos{display:none}
+  .cams{grid-template-columns:repeat(2,1fr)}
+  .mug{width:96px;height:120px}
+}
+</style>
+</head>
+<body data-skin="forest">
+
+<div id="secret" onclick="this.style.display='none'">НУ ПАРЕНЬ, СЕЙЧАС ТЫ БУДЕШЬ СОСАТЬ МОЙ ХУЙ<br><small>(умный дохуя что ли. нажми, чтобы закрыть.)</small></div>
+
+<!-- ============ ЗАСТАВКА ============ -->
+<div id="boot" title="нажми, чтобы пропустить">
+  <div class="in">
+    <div class="head l" style="animation-delay:.04s">BONER'N'MORNING WOOD CO.</div>
+    <div class="l" style="animation-delay:.2s">OS 0.0.1 // BUILD 1996.03.12</div>
+    <div class="l" style="animation-delay:.5s">MOUNTING /FOREST ............ OK</div>
+    <div class="l" style="animation-delay:.8s">DIDDY BLUD SYSTEMS ........... OK</div>
+    <div class="l" style="animation-delay:1.1s">LOADING GAME FILES ......... PARTIAL</div>
+    <div class="l" style="animation-delay:1.4s">SURVEILLANCE ............... <b>ACTIVE</b></div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- ============ ВЕРХНИЙ РЯД ============ -->
+  <div class="top">
+
+    <section class="plate amb">
+      <div class="tb"><span class="chev">&raquo;</span><span class="t"><b>GLOBAL AMBIENCE</b><small>эфир</small></span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="screen">
+        <div class="trk" id="trk">
+          <div class="on">01. Porno Track</div>
+          <div>02. Slutty Grandma</div>
+          <div>03. Incredible Gassy</div>
+          <div>04. Big Boner</div>
+        </div>
+        <div class="vis"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="tr">
+        <span class="k">&laquo;</span><span class="k">&#9632;</span><span class="k">&#9658;</span><span class="k">&raquo;</span>
+        <span class="pill g sm" style="margin-left:auto">AUDIO PREFS</span>
+      </div>
+      <div class="audio">AUDIO: <b id="audioState">OFFLINE</b></div>
+    </section>
+
+    <section class="plate nav">
+      <div class="tb"><span class="chev">&raquo;</span><span class="t"><b>GLOBAL NAVIGATOR</b><small>выберите, куда пойдёте</small></span><span class="dots"><i></i><i></i><i></i></span></div>
+      <nav class="navstrip" id="tabs">
+        <button data-go="home"><i>00</i>Главная</button>
+        <button data-go="igra"><i>01</i>Игра</button>
+        <button data-go="gorod"><i>02</i>Город</button>
+        <button data-go="delo"><i>03</i>Дело</button>
+        <button data-go="foto"><i>04</i>Фото</button>
+        <button data-go="mi"><i>05</i>Мы</button>
+        <button data-go="skachat"><i>06</i>Скачать</button>
+        <button data-go="gb"><i>07</i>Гостевая</button>
+      </nav>
+      <div class="navhint">&gt;&gt; pop. 3,140 / est. 1887 / «Город, который говно» &nbsp;&bull;&nbsp; &lt;&lt;&lt; ГАЙДАЙ КАКОЙ-ТО &gt;&gt;&gt;</div>
+    </section>
+
+    <section class="plate brand">
+	  <div class="ph" data-label="скрин 1" data-img="img/shot1.jpg"></div>
+      <div class="bt">PUERTO RICAN<br>PIG HEAD COOKING DGTL.&trade;<small>GONZO-GAMEDEV</small></div>
+    </section>
+
+  </div>
+
+  <!-- ============ ОСНОВНОЙ РЯД ============ -->
+  <div class="body">
+
+    <main class="plate" id="main">
+      <div class="tb"><span class="chev">&raquo;</span><span class="t"><b>MAINFRAME<sup>&trade;</sup></b><small id="where">главная</small></span><span class="dots"><i></i><i></i><i></i></span><span class="prog" id="prog"></span></div>
+      <div class="screen" id="screen">
+
+        <!-- 00 ГЛАВНАЯ: рекламный разворот -->
+        <section class="panel" id="p-home">
+          <div class="poster" id="poster">
+            <div class="ph warm top" data-label="[ КОЛЛАЖ 01 · КРУПНЫЙ ПЛАН: ГЛАЗ / ЛЕС · img/poster-top.jpg ]" data-img="img/poster-top.jpg"></div>
+            <div class="ph warm2 bot" data-label="[ КОЛЛАЖ 02 · ЛИЦО ГЕРОЯ, СМАЗАННОЕ · img/poster-bottom.jpg ]" data-img="img/poster-bottom.jpg"></div>
+            <div class="tag gl-target">
+              <div class="t1">THIS GAME WILL</div>
+              <div class="t2">MAKE YOU CHECK YOUR <b>BACK SEAT</b></div>
+            </div>
+            <div class="ptitle">
+              <div class="logo gl-target">Little-Bowner</div>
+              <div class="sub">A somewhat familiar story</div>
+              <div class="soon">COMING SOON &middot; PC</div>
+            </div>
+            <div class="strip">
+              <div class="shots">
+                <div class="ph" data-label="скрин 1" data-img="img/shot1.jpg"></div>
+                <div class="ph" data-label="скрин 2" data-img="img/shot2.jpg"></div>
+                <div class="ph" data-label="скрин 3" data-img="img/shot3.jpg"></div>
+                <div class="ph" data-label="скрин 4" data-img="img/shot4.jpg"></div>
+              </div>
+              <div class="rating">
+                <div class="rt">MATURE<b>17+</b></div>
+                <div class="rd">Blood<br>Paranoia<br>Improvised Devices<br>Alcohol abuse</div>
+              </div>
+              <div class="logos"><span>PC<br>Win 98/XP</span><span>Boner'n'<br>Morning Wood</span><span>PRPH<br>Cooking</span></div>
+            </div>
+          </div>
+          <p class="fine">&copy;1996&ndash;2026 Boner'n'Morning Wood Company. Little Boner and the Little Boner logo are registered trademarks of Boner'n'Morning Wood Company. Game designed by Puerto Rican Pig Head Cooking DGTL. Any resemblance to real persons, living or in witness protection, is coincidental. Do not look at the van.</p>
+          <div class="btnrow">
+            <a class="pill" href="#skachat" data-go="skachat">Скачать демо</a>
+            <a class="pill g" href="#delo" data-go="delo">Читать дело</a>
+          </div>
+        </section>
+
+        <!-- 01 ИГРА -->
+        <section class="panel" id="p-igra">
+          <h2><i>&raquo;</i>01 // Что это такое</h2>
+          <p>Ты - <b style="color:var(--acc)">Исайя Родригес</b>. Бывший полицейский, живущий в лесу в жалкой халупе. В город выходишь только за самым необходимым. Тебя ищут ЦРУ, поэтому ты постоянно меняешь лицо: сбрил усы, надел очки, сменил имя.</p>
+          <p>Ты работаешь на случайных работах, чтобы достать нужные детали. Сидишь в библиотеке, изучая привычки людей. И делаешь <b>то, что необходимо</b>, из подручных материалов, под каждого отдельного человека. <b style="color:var(--acc)">Что-то напоминает?))</b></p>
+          <p><b>Правда ли за тобой следят?</b> Мы знаем, но не скажем.</p>
+          <div class="gifs">
+            <figure class="gif"><img src="gifs/burning-house.gif" alt="" onerror="gifMiss(this)"><figcaption>Фиг. 1</figcaption></figure>
+            <figure class="gif"><img src="gifs/baal.gif" alt="" onerror="gifMiss(this)"><figcaption>Фиг. 2</figcaption></figure>
+          </div>
+          <table class="spec">
+            <tr><td>Жанр</td><td>симулятор / выживач / рофлотреш / расследование</td></tr>
+            <tr><td>Платформа</td><td>ПК</td></tr>
+            <tr><td>Движок</td><td>Godot 4</td></tr>
+            <tr><td>Вид</td><td>от первого лица</td></tr>
+            <tr><td>Год действия</td><td>1990-е</td></tr>
+          </table>
+          <div class="warn"><b class="blink">&#9888; СТРАНИЦА В ПРОЦЕССЕ РАЗРАБОТКИ &#9888;</b><br><small>игра тоже. нам ещё и хавать на что-то надо ващета</small></div>
+        </section>
+
+        <!-- 02 ГОРОД -->
+        <section class="panel" id="p-gorod">
+          <h2><i>&raquo;</i>02 // Город</h2>
+          <div class="map">
+            <div class="coord">N 40.4173 / W 82.9071 / ОГАЙО</div>
+            <p>Литтл-Боунер. Джодливый городок в самом захолустье штата Огайо.</p>
+            <h3>&gt; BONER'N'MORNING WOOD COMPANY</h3>
+            <p>Лесопилка кормит весь город, но не всё так просто</p>
+            <h3>&gt; Городская больница</h3>
+            <p>Если вам кажется, что ваша жена уже не ваша жена у нас есть для этого специализированное лечение</p>
+          </div>
+          <h3>&gt; История (кратко)</h3>
+          <div class="log">
+            1953 ....... <span class="redact">проект запущен</span><br>
+            1973 ....... <span class="redact">документы уничтожены</span><br>
+            1977 ....... слушания<br>
+            199_ ....... ------<br>
+            <span class="blink">_</span>
+          </div>
+          <p class="hint">наведи курсор на чёрные полосы</p>
+        </section>
+
+        <!-- 03 ДЕЛО -->
+        <section class="panel" id="p-delo">
+          <h2><i>&raquo;</i>03 // Дело №1: Исайя Родригес</h2>
+          <div class="paper">
+            <div class="ph mug" data-label="[ЛИЦО НЕ УСТАНОВЛЕНО]" data-img="img/mug.jpg"></div>
+            <span class="stamp">СЕКРЕТНО</span>
+            <p><b>ФИО:</b> Родригес, Исайя<br>
+            <b>Псевдоним:</b> <span class="redact">Джо Пич</span> <small>(позже)</small><br>
+            <b>Должность (быв.):</b> детектив<br>
+            <b>Особые приметы:</b> выбитый зуб<br>
+            <b>Статус:</b> в розыске / не в розыске / <span class="redact">в розыске (страшный вариант)</span></p>
+            <p><b>Заметки наблюдателя:</b> вырос на ранчо вместе с агентом ФБР Джимми Мэддисоном. Оба с детства тяготели к секретам правительства. Джимми имел доступ выше, чем у Исайи, и делился информацией, а затем резко пропал.</p>
+            <p><b>Последний контакт:</b> видеокассета с ПОРНО. Последняя шутка добряка Джимми.</p>
+            <div style="clear:both"></div>
+          </div>
+          <div class="pols">
+            <div class="pol"><div class="ph" data-label="полароид 1" data-img="img/pol1.jpg"></div><span>серый «Форд», 3 марта</span></div>
+            <div class="pol"><div class="ph" data-label="полароид 2" data-img="img/pol2.jpg"></div><span>не он</span></div>
+            <div class="pol"><div class="ph" data-label="полароид 3" data-img="img/pol3.jpg"></div><span>библиотека</span></div>
+          </div>
+          <p class="hint">Это вымышленный персонаж. Ребятишки бля.</p>
+        </section>
+
+        <!-- 04 ФОТО -->
+        <section class="panel" id="p-foto">
+          <h2><i>&raquo;</i>04 // Фотоматериалы</h2>
+          <p class="dim">Кадры с фотоловушек. Часть из них нам прислали сами.</p>
+          <div class="cams">
+            <div class="ph cam" data-label="камера 1" data-ts="CAM 01 · 12.03.1996 02:14" data-img="img/cam1.jpg"><span class="rec">&#9679; REC</span></div>
+            <div class="ph cam" data-label="камера 2" data-ts="CAM 02 · 12.03.1996 03:40" data-img="img/cam2.jpg"><span class="rec">&#9679; REC</span></div>
+            <div class="ph cam" data-label="камера 3" data-ts="CAM 03 · 13.03.1996 04:02" data-img="img/cam3.jpg"><span class="rec">&#9679; REC</span></div>
+            <div class="ph cam" data-label="камера 4" data-ts="CAM 04 · 13.03.1996 23:51" data-img="img/cam4.jpg"><span class="rec">&#9679; REC</span></div>
+            <div class="ph cam" data-label="камера 5" data-ts="CAM 05 · 14.03.1996 01:33" data-img="img/cam5.jpg"><span class="rec">&#9679; REC</span></div>
+            <div class="ph cam" data-label="камера 6" data-ts="CAM 06 · --.--.---- --:--" data-img="img/cam6.jpg"><span class="rec">&#9679; REC</span></div>
+          </div>
+          <h3>&gt; Стена</h3>
+          <div class="gifs">
+            <figure class="gif"><img src="gifs/wall1.gif" alt="" onerror="gifMiss(this)"><figcaption>улика 1</figcaption></figure>
+            <figure class="gif"><img src="gifs/wall2.gif" alt="" onerror="gifMiss(this)"><figcaption>улика 2</figcaption></figure>
+            <figure class="gif"><img src="gifs/wall3.gif" alt="" onerror="gifMiss(this)"><figcaption>улика 3</figcaption></figure>
+          </div>
+        </section>
+
+        <!-- 05 МЫ -->
+        <section class="panel" id="p-mi">
+          <h2><i>&raquo;</i>05 // Кто мы</h2>
+          <p><b style="color:var(--acc)">PUERTO RICAN PIG HEAD COOKING DGTL.</b> Гонзо-геймдев, последняя надежда России.</p>
+          <ul class="crew">
+            <li>Джим Болл — игра, код, сюжет, музыка</li>
+            <li>Пиньята — сюжет, режиссура</li>
+          </ul>
+          <p>Кроме игры у нас есть: музыка, видео, эээээ че то ещё? Всё это будет здесь, если до нас не доберется Моссад</p>
+          <p class="dim"><a href="#">[ТГ-КАНАЛ]</a> &bull; <a href="#">[YOUTUBE]</a> &bull; <a href="#">[ПОЧТА]</a></p>
+        </section>
+
+        <!-- 06 СКАЧАТЬ -->
+        <section class="panel" id="p-skachat">
+          <h2><i>&raquo;</i>06 // Скачать</h2>
+          <p class="hint">выбор миссии</p>
+          <div class="btnrow">
+            <a class="pill" href="#" onclick="alert('ещё не готово. жди пидорас, жди');return false">Скачать демо v0.0.1</a>
+            <a class="pill g" href="#">Добавить в желаемое (Steam(да хуй там бля))</a>
+          </div>
+          <table class="spec">
+            <tr><td>Размер</td><td>??? МБ</td></tr>
+            <tr><td>Система</td><td>Windows 98/XP/10/11</td></tr>
+            <tr><td>Контр. сумма</td><td>у нас</td></tr>
+          </table>
+        </section>
+
+        <!-- 07 ГОСТЕВАЯ -->
+        <section class="panel" id="p-gb">
+          <h2><i>&raquo;</i>07 // Гостевая книга</h2>
+          <div class="gb sb" id="gbList">
+            <div><b>IsaiahEbetTelok228</b> <small>12.03.1996</small><br>Пачаны кто-нибудь ещё видел серый Форд у библиотеки?</div>
+            <div><b>postman_dave</b> <small>12.03.1996</small><br>Доставка была вовремя. Всё хорошо. Почему вы спрашиваете.</div>
+            <div><b>HoneyJimmy</b> <small>--.--.----</small><br>Прекращай эту ебаторию</div>
+            <div><b>IsaiahEbetTelok228</b> <small>12.03.1996</small><br>Что это блядь вообще такое чувак. JSID now или типа того чувак.</div>
+          </div>
+          <p class="hint">Сообщения хранятся только в вашем браузере если что. Мы их к сожалению не прочитаем.</p>
+          <form onsubmit="return addGb(event)">
+            <input id="gbName" placeholder="Имя (необязательно)" maxlength="24">
+            <textarea id="gbMsg" rows="3" placeholder="Что вы видели?" maxlength="300"></textarea>
+            <button class="pill" type="submit">Отправить</button>
+          </form>
+          <div class="ring">
+            <b>АНАЛЬНОЕ ВЕБ-КОЛЬЦО</b><br>
+            <a href="#">&laquo; пред.</a> | <a href="#">[ случайный сайт ]</a> | <a href="#">след. &raquo;</a><br><br>
+            <span class="dim">ЭТОТ САЙТ НЕ СУЩЕСТВУЕТ</span>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ============ ПРАВАЯ КОЛОНКА ============ -->
+    <aside class="col">
+
+      <section class="plate">
+        <div class="tb"><span class="chev">&raquo;</span><span class="t"><b>FEATURE SYSTEM<sup>&trade;</sup></b><small>рекомендуем</small></span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="screen feat">
+          <div class="date"><span>12.03.96</span><b>ДЕМО v0.0.1</b></div>
+          <div class="fgrid">
+            <div class="ph" data-label="обложка" data-img="img/cover.jpg"></div>
+            <div class="txt">Самая ранняя сборка. Самая сексуальная бабушка.</div>
+          </div>
+          <div class="act"><a class="pill" href="#skachat" data-go="skachat">Launch</a></div>
+        </div>
+      </section>
+
+      <section class="plate">
+        <div class="tb"><span class="chev">&raquo;</span><span class="t"><b>PRESS UPDATES<sup>&trade;</sup></b><small>новости города</small></span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="screen press sb">
+          <div><em>+ 12.03.96</em>ДОБРО ПОЖАЛОВАТЬ В ЛИТТЛ-БОНЕР</div>
+          <div><em>+ 12.03.96</em>ПОКУПАЙТЕ ПОРНО? БЛЯДЬ Я ХУЙ ЗНАЕТ ЧЕ ПИСАТЬ</div>
+          <div><em>+ 11.03.96</em>ЛЕСОПИЛКА BONER'N'MORNING WOOD COMPANY НАБИРАЕТ ЛЮДЕЙ</div>
+          <div><em>+ 10.03.96</em>ИГРА В РАЗРАБОТКЕ</div>
+          <div><em>+ 09.03.96</em>1953 &gt; 1973 &gt; 1977 &gt; ОГАЙО &gt; ВАШ ДРУГ ВОНЯЕТ</div>
+        </div>
+        <div class="pact"><a class="pill g sm" href="#gb" data-go="gb">Archives</a></div>
+      </section>
+
+      <section class="plate">
+        <div class="tb"><span class="chev">&raquo;</span><span class="t"><b>MONITOR</b><small>состояние</small></span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="screen mon">
+          <div class="row"><span>Вы наблюдаемый №</span><span class="counter" id="counter">000000</span></div>
+          <div class="row"><span>Время</span><span id="clk">12.03.1996 02:14:00</span></div>
+          <div class="row"><span>Координаты</span><span>40.4173 N / 82.9071 W</span></div>
+          <div class="row"><span>Погода</span><span>Сыро. 4°C. Туман.<br>Фургон на углу: <b class="blink" style="color:var(--red)">ДА</b></span></div>
+          <div class="row"><span>Паранойя</span><span><div class="meter"><i id="paranoia"></i></div><small id="paranoiaTxt" class="dim">12% (норма)</small></span></div>
+          <div class="row"><span>Луна</span><span>&#9790; хз</span></div>
+        </div>
+      </section>
+
+      <section class="plate">
+        <div class="tb"><span class="chev">&raquo;</span><span class="t"><b>SURVEILLANCE</b><small>камера 07</small></span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div style="margin:0 8px"><figure class="gif sm"><img src="gifs/side.gif" alt="" onerror="gifMiss(this)"><figcaption>CAM 07 &middot; &#9679; REC</figcaption></figure></div>
+      </section>
+
+    </aside>
+  </div>
+
+  <!-- ============ НИЖНИЙ РЯД ============ -->
+  <div class="bottom">
+    <section class="plate sub">
+      <div class="tb"><span class="chev">&raquo;</span><span class="t"><b>SUB SYSTEM<sup>&trade;</sup></b><small>партнёры и настройки</small></span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="screen">
+        <div class="partners"><span class="lbl" style="color:var(--dim)">&raquo; Partners:</span><span>BONER'N'<em>MORNING WOOD</em></span><span>PRPH <em>COOKING</em> DGTL.</span><span style="opacity:.5">[ТВОЙ ЛОГОТИП]</span></div>
+      </div>
+      <div class="setrow">
+        <label><span class="lbl">Skins:</span>
+          <select id="skin"><option value="forest">Forest Prime</option><option value="garnet">Garnet</option><option value="steel">Steel 2000</option></select>
+        </label>
+        <span class="badges"><a href="#">Netscape 4.7</a> <a href="#">1024x768</a> <a href="#">Made on Notepad</a></span>
+      </div>
+    </section>
+
+    <section class="plate">
+      <div class="tb"><span class="chev">&raquo;</span><span class="t"><b>ARCHIVED VERSIONS</b><small>старые сборки</small></span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="setrow" style="margin-top:0"><select><option>V0 «Пилот»</option><option>V1 «Лес»</option></select></div>
+      <div class="legal">
+        &copy;1996&ndash;2026 Boner'n'Morning Wood Company &amp; PRPH DGTL.<br>
+        <a href="#">Legal</a> &nbsp;|&nbsp; <a href="#">Privacy Policy</a>
+        <small>Все права защищены. Все бабушки раздеты и пляшут.<br>Обновлено: <span id="upd"></span> &middot; Вы находитесь здесь: <span id="ipfake"></span></small>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<script>
+/* ---------- заглушки: подгружаем фото, если файл лежит в img/ ---------- */
+document.querySelectorAll('[data-img]').forEach(function(el){
+  var im=new Image();
+  im.onload=function(){
+    el.style.background='#000 center/cover no-repeat url("'+el.getAttribute('data-img')+'")';
+    el.classList.add('has');
+  };
+  im.src=el.getAttribute('data-img');
+});
+
+/* ---------- заставка ---------- */
+(function(){
+  var b=document.getElementById('boot'),done=false;
+  function end(){ if(done)return; done=true; b.classList.add('out'); setTimeout(function(){b.remove()},500); }
+  b.addEventListener('click',end);
+  setTimeout(end,2400);
+})();
+
+/* ---------- скин ---------- */
+(function(){
+  var sel=document.getElementById('skin'),saved=null;
+  try{ saved=localStorage.getItem('lb_skin'); }catch(e){}
+  if(saved){ document.body.setAttribute('data-skin',saved); sel.value=saved; }
+  sel.addEventListener('change',function(){
+    document.body.setAttribute('data-skin',sel.value);
+    try{ localStorage.setItem('lb_skin',sel.value); }catch(e){}
+  });
+})();
+
+/* ---------- панели (без морганий: только короткая полоска в заголовке) ---------- */
+var tabs=[].slice.call(document.querySelectorAll('#tabs button'));
+var panels=[].slice.call(document.querySelectorAll('.panel'));
+var whereEl=document.getElementById('where'),progEl=document.getElementById('prog');
+function go(id,quiet){
+  if(!document.getElementById('p-'+id)) id='home';
+  panels.forEach(function(p){ p.classList.toggle('active',p.id==='p-'+id); });
+  tabs.forEach(function(t){
+    var on=t.getAttribute('data-go')===id;
+    t.classList.toggle('on',on);
+    if(on) whereEl.textContent=t.textContent.replace(/^\d+/,'').toLowerCase();
+  });
+  try{ history.replaceState(null,'','#'+id); }catch(e){}
+  if(!quiet){
+    progEl.classList.remove('run'); void progEl.offsetWidth; progEl.classList.add('run');
+    window.scrollTo({top:0});
+  }
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-go]');
+  if(t){ e.preventDefault(); go(t.getAttribute('data-go')); }
+});
+go((location.hash||'#home').slice(1),true);
+
+/* ---------- плеер без звука: просто нажимается ---------- */
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('#trk div'));
+  rows.forEach(function(r){ r.addEventListener('click',function(){
+    rows.forEach(function(x){x.classList.remove('on')}); r.classList.add('on');
+  }); });
+  document.querySelectorAll('.tr .k').forEach(function(k){
+    k.addEventListener('click',function(){
+      var a=document.getElementById('audioState'); a.textContent='NO SIGNAL';
+      setTimeout(function(){a.textContent='OFFLINE'},900);
+    });
+  });
+})();
+
+/* ---------- счётчик, даты, фейковый ip ---------- */
+(function(){
+  var n=1337;
+  try{ n=parseInt(localStorage.getItem('lb_visits')||'1337',10)+1; localStorage.setItem('lb_visits',n); }catch(e){}
+  var s=String(n); while(s.length<6)s='0'+s;
+  document.getElementById('counter').textContent=s;
+  document.getElementById('upd').textContent=new Date().toLocaleDateString('ru-RU');
+  document.getElementById('ipfake').textContent=[10,0,Math.floor(Math.random()*255),Math.floor(Math.random()*255)].join('.');
+})();
+
+/* ---------- часы из 1996 ---------- */
+(function(){
+  var t=new Date(1996,2,12,2,14,0).getTime(),el=document.getElementById('clk');
+  function pad(x){return x<10?'0'+x:x}
+  setInterval(function(){
+    t+=1000; var d=new Date(t);
+    el.textContent=pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  },1000);
+})();
+
+/* ---------- паранойя растёт ---------- */
+var p=12,lbl=[[30,'норма'],[60,'повышена'],[85,'они знают'],[101,'ОНИ ЗДЕСЬ']];
+setInterval(function(){
+  p=Math.min(100,p+Math.random()*3);
+  document.getElementById('paranoia').style.width=p+'%';
+  var t=lbl.find(function(l){return p<l[0]});
+  document.getElementById('paranoiaTxt').textContent=Math.round(p)+'% ('+t[1]+')';
+},2500);
+
+/* ---------- гостевая ---------- */
+function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function addGb(e){
+  e.preventDefault();
+  var n=document.getElementById('gbName').value.trim()||'аноним_'+Math.floor(Math.random()*999);
+  var m=document.getElementById('gbMsg').value.trim();
+  if(!m)return false;
+  var d=document.createElement('div');
+  d.innerHTML='<b>'+esc(n)+'</b> <small>'+new Date().toLocaleDateString('ru-RU')+'</small><br>'+esc(m);
+  var l=document.getElementById('gbList'); l.appendChild(d); l.scrollTop=l.scrollHeight;
+  document.getElementById('gbMsg').value='';
+  return false;
+}
+
+/* ---------- редкие глитчи (только слоган и логотип на постере) ---------- */
+(function(){
+  var targets=[].slice.call(document.querySelectorAll('.gl-target'));
+  function hit(){
+    var el=targets[Math.floor(Math.random()*targets.length)];
+    if(el && el.offsetParent){ el.classList.remove('glitching'); void el.offsetWidth; el.classList.add('glitching'); }
+    setTimeout(hit,5000+Math.random()*8000);
+  }
+  setTimeout(hit,6000);
+})();
+
+/* ---------- пасхалка: konami ---------- */
+var k=[38,38,40,40,37,39,37,39,66,65],ki=0;
+document.addEventListener('keydown',function(e){
+  ki=(e.keyCode===k[ki])?ki+1:0;
+  if(ki===k.length){ document.getElementById('secret').style.display='block'; ki=0; }
+});
+
+/* ---------- заголовок вкладки ---------- */
+var T=document.title;
+document.addEventListener('visibilitychange',function(){
+  document.title=document.hidden?'Вернись парниша':T;
+});
+</script>
+</body>
+</html>
