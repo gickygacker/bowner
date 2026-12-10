@@ -623,6 +623,7 @@ ul.crew{padding-left:18px}
           <p class="hint">Сообщения хранятся только в вашем браузере если что. Мы их к сожалению не прочитаем.</p>
           <form onsubmit="return addGb(event)">
             <input id="gbName" placeholder="Имя (необязательно)" maxlength="24">
+			<input id="gbWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
             <textarea id="gbMsg" rows="3" placeholder="Что вы видели?" maxlength="300"></textarea>
             <button class="pill" type="submit">Отправить</button>
           </form>
@@ -810,15 +811,53 @@ setInterval(function(){
 
 /* ---------- гостевая ---------- */
 function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var SB_URL='https://mjzwsvmsilxqdgowktek.supabase.co';
+var SB_KEY='sb_publishable_yykE4tvtt-l22obfc2npBQ_2hLKy5FL';
+
+function gbRender(n,m,date){
+  var d=document.createElement('div');
+  d.innerHTML='<b>'+esc(n)+'</b> <small>'+esc(date)+'</small><br>'+esc(m);
+  var l=document.getElementById('gbList'); l.appendChild(d); l.scrollTop=l.scrollHeight;
+}
+
+function gbLoad(){
+  fetch(SB_URL+'/rest/v1/guestbook?select=name,message,created_at&order=created_at.asc&limit=200',{headers:{apikey:SB_KEY}})
+    .then(function(r){return r.json()})
+    .then(function(rows){
+      if(!Array.isArray(rows))return;
+      rows.forEach(function(x){ gbRender(x.name,x.message,new Date(x.created_at).toLocaleDateString('ru-RU')); });
+    })
+    .catch(function(){});
+}
+gbLoad();
+
+function gbBust(){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:999;background:#000;color:#ff2a1a;display:flex;align-items:center;justify-content:center;text-align:center;padding:5vw;font:900 11vw/1 Impact,"Bebas Neue",sans-serif;text-transform:uppercase';
+  d.textContent='Чувак не хулигань это бесплатный сайт';
+  document.body.appendChild(d);
+  setTimeout(function(){ location.href='https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%BC%D0%BE%D1%81%D0%B5%D0%BA%D1%81%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5'; },3500);
+}
+
 function addGb(e){
   e.preventDefault();
+  var rawN=document.getElementById('gbName').value, rawM=document.getElementById('gbMsg').value;
+  if(document.getElementById('gbWeb').value || rawN.length>24 || rawM.length>300){ gbBust(); return false; }
   var n=document.getElementById('gbName').value.trim()||'аноним_'+Math.floor(Math.random()*999);
   var m=document.getElementById('gbMsg').value.trim();
   if(!m)return false;
-  var d=document.createElement('div');
-  d.innerHTML='<b>'+esc(n)+'</b> <small>'+new Date().toLocaleDateString('ru-RU')+'</small><br>'+esc(m);
-  var l=document.getElementById('gbList'); l.appendChild(d); l.scrollTop=l.scrollHeight;
-  document.getElementById('gbMsg').value='';
+  var last=0; try{ last=+localStorage.getItem('lb_gb_t')||0; }catch(x){}
+  if(Date.now()-last<30000){ alert('Не так быстро ковбой.'); return false; }
+  fetch(SB_URL+'/rest/v1/guestbook',{
+    method:'POST',
+    headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+    body:JSON.stringify({name:n,message:m})
+  }).then(function(r){
+    if(!r.ok) throw 0;
+    gbRender(n,m,new Date().toLocaleDateString('ru-RU'));
+    document.getElementById('gbMsg').value='';
+    try{ localStorage.setItem('lb_gb_t',Date.now()); }catch(x){}
+  }).catch(function(){ alert('Не отправляется твоя хуйня.'); });
   return false;
 }
 
